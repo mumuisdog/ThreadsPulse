@@ -693,10 +693,10 @@ static NSArray<NSDictionary *> *TPStripDash(NSArray<NSDictionary *> *items) {
         [top presentViewController:a animated:YES completion:nil];
         };
 
-        // Duplicate check: a post already in the download history (queued, running or saved).
+        // Duplicate check: a post or media item already in the download history (queued, running or saved).
         NSString *code = [context[@"code"] isKindOfClass:[NSString class]] ? context[@"code"] : nil;
         NSDictionary *dup = (!retry && ![context[@"quiet"] boolValue] && ![context[@"kind"] isEqualToString:@"avatar"] && ![context[@"kind"] isEqualToString:@"cover"]
-                             && [TPPrefs boolForKey:TPKeyDuplicateWarn]) ? [TPDownloadStore existingRecordForCode:code] : nil;
+                             && [TPPrefs boolForKey:TPKeyDuplicateWarn]) ? [TPDownloadStore existingRecordForCode:code items:items] : nil;
         if (!dup) { proceed(); return; }
         NSInteger st = [dup[@"status"] integerValue];
         NSString *msg;

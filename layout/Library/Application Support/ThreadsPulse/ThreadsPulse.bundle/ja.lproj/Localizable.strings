@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "設定で一部のスイッチをすばやく切り替えると、Threads が落ちることがある問題";
 "The settings page kept the old language after importing a backup in another one" = "別の言語のバックアップを読み込んでも、設定画面が元の言語のままになる問題";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Safari 機能拡張がログインや認証のページを妨げることがある問題（機能拡張を含む IPA のみ）";
+
+/* 高画質画像ビューア */
+
+"HD Image Viewer" = "高画質画像ビューア";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "全画面の写真表示に HD ボタンを追加し、写真に保存せず Web 版の最高解像度で閲覧できます。";
+"HD Load Mode" = "高画質の読み込みモード";
+"Manual" = "手動";
+"Auto" = "自動";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "手動は HD ボタンをタップした時に高画質を読み込みます。自動は写真を開いた時にバックグラウンドで読み込み、標準のジェスチャーを保ったまま滑らかに切り替えます。";
+"Auto-Load on Wi-Fi Only" = "Wi-Fi 接続時のみ自動読み込み";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "Wi-Fi 接続時のみ高画質画像を自動で読み込みます。モバイル通信中でも HD ボタンからの手動読み込みは利用できます。";
+"HD Image Cache" = "高画質画像キャッシュ";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "読み込んだ高画質画像を端末にキャッシュし、同じ写真を再び開いた時に再取得せず即座に表示します。";
+"HD Cache Limit" = "キャッシュ容量の上限";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "高画質画像キャッシュを消去";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "キャッシュ済みの高画質プレビュー画像をすぐに削除します。写真アプリに保存済みのファイルには影響しません。";
+"Clear %@ of HD Image Cache?" = "%@ の高画質画像キャッシュを消去しますか？";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "キャッシュ済みの高画質プレビュー画像が削除されます。写真アプリに保存済みのファイルは削除されません。";
+"HD image cache cleared" = "高画質画像キャッシュを消去しました";
+"HD preview images cached by ThreadsPulse" = "ThreadsPulse がキャッシュした高画質プレビュー画像";
+"View HD Image" = "高画質で表示";
+"Open HD Viewer" = "高画質ビューアで開く";
+"Reload HD Image" = "高画質画像を再読み込み";
+"Image Info" = "画像情報";
+"Loading HD…" = "高画質を読み込み中…";
+"HD" = "HD";
+"Original" = "オリジナル";
+"Native" = "標準";
+"HD unavailable" = "高画質を取得できませんでした";
+"Failed to load HD image" = "高画質画像の読み込みに失敗しました";
+"HD not loaded yet" = "高画質画像はまだ読み込まれていません";

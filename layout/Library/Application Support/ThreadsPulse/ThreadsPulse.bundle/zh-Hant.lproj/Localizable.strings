@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "在設定裡快速切換部分開關時可能閃退";
 "The settings page kept the old language after importing a backup in another one" = "匯入不同語言的備份後，設定頁仍是舊語言";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Safari 延伸功能可能攔截登入和授權頁面（僅限含延伸功能的 IPA）";
+
+/* 高解析度圖片瀏覽 */
+
+"HD Image Viewer" = "高解析度圖片瀏覽";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "在全螢幕圖片檢視中加入 HD 按鈕，無須儲存至「照片」即可直接瀏覽網頁端最高解析度圖片。";
+"HD Load Mode" = "高清載入模式";
+"Manual" = "手動";
+"Auto" = "自動";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "手動模式會在點擊 HD 按鈕時載入原圖；自動模式會在開啟圖片時於背景非同步載入，完成後平滑切換並保留原生縮放與滑動手勢。";
+"Auto-Load on Wi-Fi Only" = "僅 Wi-Fi 自動載入";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "僅在連線 Wi-Fi 時自動載入高清圖片；使用行動網路時仍可手動點擊 HD 按鈕載入。";
+"HD Image Cache" = "高清圖片快取";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "在本機快取已載入的高清圖片，再次瀏覽同一張圖片時立即顯示，避免重複請求。";
+"HD Cache Limit" = "快取容量上限";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "清除高清圖片快取";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "立即清除已快取的高清預覽圖片，不會影響已儲存至「照片」的檔案。";
+"Clear %@ of HD Image Cache?" = "清除 %@ 的高清圖片快取？";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "將會刪除已快取的高清預覽圖片，已儲存至「照片」的檔案不會受到影響。";
+"HD image cache cleared" = "已清除高清圖片快取";
+"HD preview images cached by ThreadsPulse" = "ThreadsPulse 快取的高清預覽圖片";
+"View HD Image" = "檢視高清圖片";
+"Open HD Viewer" = "開啟獨立高清檢視器";
+"Reload HD Image" = "重新載入高清圖片";
+"Image Info" = "圖片資訊";
+"Loading HD…" = "正在載入高清圖片…";
+"HD" = "HD";
+"Original" = "原圖";
+"Native" = "原生";
+"HD unavailable" = "無法載入高清圖片";
+"Failed to load HD image" = "高清圖片載入失敗";
+"HD not loaded yet" = "尚未載入高清圖片";

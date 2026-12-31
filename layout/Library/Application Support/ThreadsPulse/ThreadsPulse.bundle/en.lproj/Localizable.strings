@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "Quickly toggling some switches in the settings could crash Threads";
 "The settings page kept the old language after importing a backup in another one" = "The settings page kept the old language after importing a backup in another one";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)";
+
+/* HD Image Viewer */
+
+"HD Image Viewer" = "HD Image Viewer";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos.";
+"HD Load Mode" = "HD Load Mode";
+"Manual" = "Manual";
+"Auto" = "Auto";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures.";
+"Auto-Load on Wi-Fi Only" = "Auto-Load on Wi-Fi Only";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular.";
+"HD Image Cache" = "HD Image Cache";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "Cache loaded HD images locally so revisiting photos opens instantly without re-downloading.";
+"HD Cache Limit" = "HD Cache Limit";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "Clear HD Image Cache";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "Deletes cached HD preview images immediately. Files saved in Photos are never touched.";
+"Clear %@ of HD Image Cache?" = "Clear %@ of HD Image Cache?";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "Cached HD preview images will be deleted. Files saved in Photos are never touched.";
+"HD image cache cleared" = "HD image cache cleared";
+"HD preview images cached by ThreadsPulse" = "HD preview images cached by ThreadsPulse";
+"View HD Image" = "View HD Image";
+"Open HD Viewer" = "Open HD Viewer";
+"Reload HD Image" = "Reload HD Image";
+"Image Info" = "Image Info";
+"Loading HD…" = "Loading HD…";
+"HD" = "HD";
+"Original" = "Original";
+"Native" = "Native";
+"HD unavailable" = "HD unavailable";
+"Failed to load HD image" = "Failed to load HD image";
+"HD not loaded yet" = "HD not loaded yet";

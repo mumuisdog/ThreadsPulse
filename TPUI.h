@@ -24,6 +24,10 @@ extern NSString *const TPThemeDidChangeNotification;
                             diameter:(CGFloat)d
                              onTap:(void (^)(void))tap
                          menuItems:(NSArray<TPMenuItem *> *)menuItems;
++ (UIButton *)circleButtonWithCustomView:(UIView *)glyphView
+                                diameter:(CGFloat)d
+                                   onTap:(void (^)(void))tap
+                               menuItems:(NSArray<TPMenuItem *> *)menuItems;
 // Replaces the long-press menu of a button made by circleButtonWithSymbol.
 + (void)setMenuItems:(NSArray<TPMenuItem *> *)items forButton:(UIButton *)button;
 + (UIColor *)accent;

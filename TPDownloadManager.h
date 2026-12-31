@@ -34,6 +34,9 @@ extern void (^TPDownloadOpenPost)(NSString *code, NSString *author);
 + (NSDictionary *)postForRecord:(NSString *)rid item:(NSInteger)index;
 // The newest post download of this code that is queued, running or saved at least one item.
 + (NSDictionary *)existingRecordForCode:(NSString *)code;
+// Item-aware duplicate check for multi-media posts: matches only when every requested item is
+// already queued, running or saved under `code`.
++ (NSDictionary *)existingRecordForCode:(NSString *)code items:(NSArray<NSDictionary *> *)items;
 + (NSInteger)failedRecordCount;                   // downloads with at least one failed item
 + (NSArray<NSDictionary *> *)libraryFiles;         // @{ path, record, item, video, date }
 + (unsigned long long)libraryBytes;

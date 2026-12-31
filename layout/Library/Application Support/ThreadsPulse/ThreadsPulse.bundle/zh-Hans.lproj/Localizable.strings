@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "在设置里快速切换部分开关时可能闪退";
 "The settings page kept the old language after importing a backup in another one" = "导入不同语言的备份后，设置页仍是旧语言";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Safari 扩展可能拦截登录和授权页面（仅限含扩展的 IPA）";
+
+/* 高清图片浏览 */
+
+"HD Image Viewer" = "高清图片浏览";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "在全屏图片浏览界面添加 HD 按钮，无需保存到“照片”即可直接浏览网页端最高分辨率图片。";
+"HD Load Mode" = "高清加载模式";
+"Manual" = "手动";
+"Auto" = "自动";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "手动模式在点击 HD 按钮时加载原图；自动模式在打开图片时于后台异步加载，完成后平滑切换并保留原生缩放与滑动手势。";
+"Auto-Load on Wi-Fi Only" = "仅 Wi-Fi 自动加载";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "仅在连接 Wi-Fi 时自动加载高清图片；使用蜂窝网络时仍可手动点击 HD 按钮加载。";
+"HD Image Cache" = "高清图片缓存";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "在本地缓存已加载的高清图片，再次浏览同一张图片时立即显示，避免重复请求。";
+"HD Cache Limit" = "缓存容量上限";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "清除高清图片缓存";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "立即清除已缓存的高清预览图片，不会影响已保存到“照片”的文件。";
+"Clear %@ of HD Image Cache?" = "清除 %@ 的高清图片缓存？";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "将删除已缓存的高清预览图片，已保存到“照片”的文件不会受到影响。";
+"HD image cache cleared" = "已清除高清图片缓存";
+"HD preview images cached by ThreadsPulse" = "ThreadsPulse 缓存的高清预览图片";
+"View HD Image" = "查看高清图片";
+"Open HD Viewer" = "打开独立高清预览器";
+"Reload HD Image" = "重新加载高清图片";
+"Image Info" = "图片信息";
+"Loading HD…" = "正在加载高清图片…";
+"HD" = "HD";
+"Original" = "原图";
+"Native" = "原生";
+"HD unavailable" = "无法加载高清图片";
+"Failed to load HD image" = "高清图片加载失败";
+"HD not loaded yet" = "尚未加载高清图片";

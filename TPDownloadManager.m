@@ -756,16 +756,144 @@ static NSString *TPDMStagePath(NSString *ext, dispatch_group_t pending) {
 
 + (NSDictionary *)postForRecord:(NSString *)rid item:(NSInteger)index { return TPDMPost(TPDMRecord(rid), index); }
 
+static NSString *TPDMNormalizedKeyFromURLString(NSString *raw) {
+    if (![raw isKindOfClass:[NSString class]] || !raw.length) return nil;
+    NSURL *u = [NSURL URLWithString:raw];
+    NSString *stem = [[u.path lastPathComponent] stringByDeletingPathExtension];
+    if (!stem.length || [stem isEqualToString:@"/"] || [stem isEqualToString:@"."]) return nil;
+    return stem;
+}
+
+static NSSet<NSString *> *TPDMItemIdentityKeys(NSDictionary *item) {
+    if (![item isKindOfClass:[NSDictionary class]]) return [NSSet set];
+    NSString *prefix = [item[@"video"] boolValue] ? @"v:" : @"p:";
+    NSMutableSet<NSString *> *keys = [NSMutableSet set];
+    NSString *k = item[@"key"];
+    if ([k isKindOfClass:[NSString class]] && k.length && ![k hasPrefix:@"img0x"]) {
+        if ([k hasPrefix:@"http://"] || [k hasPrefix:@"https://"]) {
+            NSString *norm = TPDMNormalizedKeyFromURLString(k);
+            if (norm.length) [keys addObject:[prefix stringByAppendingString:norm]];
+        } else if (![k isEqualToString:@"/"] && ![k isEqualToString:@"."]) {
+            [keys addObject:[prefix stringByAppendingString:k]];
+        }
+    }
+    id urls = item[@"urls"];
+    if ([urls isKindOfClass:[NSArray class]]) {
+        for (id u in (NSArray *)urls) {
+            NSString *raw = [u isKindOfClass:[NSURL class]] ? [(NSURL *)u absoluteString]
+                          : ([u isKindOfClass:[NSString class]] ? (NSString *)u : nil);
+            NSString *norm = TPDMNormalizedKeyFromURLString(raw);
+            if (norm.length) [keys addObject:[prefix stringByAppendingString:norm]];
+        }
+    }
+    id dash = item[@"dashVideo"];
+    NSString *dashRaw = [dash isKindOfClass:[NSURL class]] ? [(NSURL *)dash absoluteString]
+                      : ([dash isKindOfClass:[NSString class]] ? (NSString *)dash : nil);
+    NSString *dashNorm = TPDMNormalizedKeyFromURLString(dashRaw);
+    if (dashNorm.length) [keys addObject:[prefix stringByAppendingString:dashNorm]];
+    return keys;
+}
+
 + (NSDictionary *)existingRecordForCode:(NSString *)code {
+    return [self existingRecordForCode:code items:nil];
+}
+
++ (NSDictionary *)existingRecordForCode:(NSString *)code items:(NSArray<NSDictionary *> *)items {
     TPDMLoad();
     if (!code.length) return nil;
-    for (NSDictionary *r in sRecords.reverseObjectEnumerator) {
-        if (![r[@"code"] isEqualToString:code] || [r[@"kind"] isEqualToString:@"avatar"] || [r[@"kind"] isEqualToString:@"cover"]) continue;
-        NSInteger st = [r[@"status"] integerValue];
-        if (st == 0 || st == 1) return r;
-        for (NSDictionary *it in r[@"items"]) if ([it[@"state"] integerValue] == 2) return r;
+
+    // Without item details, keep post-level behavior.
+    if (!items.count) {
+        for (NSDictionary *r in sRecords.reverseObjectEnumerator) {
+            if (![r[@"code"] isEqualToString:code] || [r[@"kind"] isEqualToString:@"avatar"] || [r[@"kind"] isEqualToString:@"cover"]) continue;
+            NSInteger st = [r[@"status"] integerValue];
+            if (st == 0 || st == 1) return r;
+            for (NSDictionary *it in r[@"items"]) if ([it[@"state"] integerValue] == 2) return r;
+        }
+        return nil;
     }
-    return nil;
+
+    // Collect effective post codes requested (supports both single posts and whole-thread batches).
+    NSMutableSet<NSString *> *wantedCodes = [NSMutableSet setWithObject:code];
+    for (NSDictionary *reqItem in items) {
+        NSString *ic = [reqItem[@"code"] isKindOfClass:[NSString class]] ? reqItem[@"code"] : nil;
+        if (ic.length) [wantedCodes addObject:ic];
+    }
+
+    // Collect every queued/running/saved media item belonging to `wantedCodes`, keyed by
+    // (postCode + itemKey), preferring active records and then newest saved records so
+    // multi-photo posts and threads only warn when every requested item is a true duplicate.
+    NSMutableDictionary<NSString *, NSDictionary *> *keyToRecord = [NSMutableDictionary dictionary];
+    NSMutableDictionary<NSString *, NSDictionary *> *unkeyedByCode = [NSMutableDictionary dictionary];
+    for (NSDictionary *r in sRecords.reverseObjectEnumerator) {
+        if ([r[@"kind"] isEqualToString:@"avatar"] || [r[@"kind"] isEqualToString:@"cover"]) continue;
+        NSString *recCode = [r[@"code"] isKindOfClass:[NSString class]] ? r[@"code"] : nil;
+        NSInteger st = [r[@"status"] integerValue];
+        BOOL active = (st == 0 || st == 1);
+        for (NSDictionary *it in r[@"items"]) {
+            NSString *itemCode = [it[@"code"] isKindOfClass:[NSString class]] && [it[@"code"] length] ? it[@"code"] : recCode;
+            if (!itemCode.length || ![wantedCodes containsObject:itemCode]) continue;
+            NSInteger ist = [it[@"state"] integerValue];
+            if (active ? (ist == 3) : (ist != 2)) continue;
+            NSSet<NSString *> *ik = TPDMItemIdentityKeys(it);
+            if (!ik.count) {
+                NSDictionary *prev = unkeyedByCode[itemCode];
+                if (!prev || (active && [prev[@"status"] integerValue] != 0 && [prev[@"status"] integerValue] != 1)) {
+                    unkeyedByCode[itemCode] = r;
+                }
+                continue;
+            }
+            for (NSString *k in ik) {
+                NSString *scopedKey = [itemCode stringByAppendingFormat:@"\x1f%@", k];
+                NSDictionary *prev = keyToRecord[scopedKey];
+                if (!prev) {
+                    keyToRecord[scopedKey] = r;
+                } else if (active) {
+                    NSInteger pst = [prev[@"status"] integerValue];
+                    if (pst != 0 && pst != 1) keyToRecord[scopedKey] = r;
+                }
+            }
+        }
+    }
+    if (!keyToRecord.count && !unkeyedByCode.count) return nil;
+
+    // Warn only when every requested item is already queued, running or saved.
+    NSDictionary *matchedRecord = nil;
+    for (NSDictionary *reqItem in items) {
+        NSString *reqCode = [reqItem[@"code"] isKindOfClass:[NSString class]] && [reqItem[@"code"] length] ? reqItem[@"code"] : code;
+        NSSet<NSString *> *rk = TPDMItemIdentityKeys(reqItem);
+        NSDictionary *hit = nil;
+        if (!rk.count) {
+            hit = unkeyedByCode[reqCode];
+        } else {
+            for (NSString *k in rk) {
+                NSString *scopedKey = [reqCode stringByAppendingFormat:@"\x1f%@", k];
+                NSDictionary *cand = keyToRecord[scopedKey];
+                if (!cand) continue;
+                if (!hit) {
+                    hit = cand;
+                } else {
+                    NSInteger cst = [cand[@"status"] integerValue], hst = [hit[@"status"] integerValue];
+                    if ((cst == 0 || cst == 1) && hst != 0 && hst != 1) hit = cand;
+                }
+            }
+        }
+        if (!hit) return nil;
+        if (!matchedRecord) {
+            matchedRecord = hit;
+        } else {
+            NSInteger hst = [hit[@"status"] integerValue], mst = [matchedRecord[@"status"] integerValue];
+            BOOL hitActive = (hst == 0 || hst == 1), matchActive = (mst == 0 || mst == 1);
+            if (hitActive && !matchActive) {
+                matchedRecord = hit;
+            } else if (hitActive == matchActive) {
+                NSDate *hd = [hit[@"date"] isKindOfClass:[NSDate class]] ? hit[@"date"] : nil;
+                NSDate *md = [matchedRecord[@"date"] isKindOfClass:[NSDate class]] ? matchedRecord[@"date"] : nil;
+                if (hd && (!md || [hd compare:md] == NSOrderedDescending)) matchedRecord = hit;
+            }
+        }
+    }
+    return matchedRecord;
 }
 
 + (NSInteger)failedRecordCount {

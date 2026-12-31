@@ -201,6 +201,23 @@ static UIColor *TPDynamic(UIColor *light, UIColor *dark) {
                             diameter:(CGFloat)d
                              onTap:(void (^)(void))tap
                          menuItems:(NSArray<TPMenuItem *> *)menuItems {
+    UIImageSymbolConfiguration *cfg =
+        [UIImageSymbolConfiguration configurationWithPointSize:d * 0.40 weight:UIImageSymbolWeightSemibold];
+    UIImage *img = [UIImage systemImageNamed:symbol withConfiguration:cfg] ?: [UIImage systemImageNamed:@"arrow.down" withConfiguration:cfg];
+    UIImageView *icon = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, d, d)];
+    icon.contentMode = UIViewContentModeCenter;
+    icon.userInteractionEnabled = NO;
+    icon.image = [img imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    icon.tintColor = UIColor.whiteColor;
+    UIButton *b = [self circleButtonWithCustomView:icon diameter:d onTap:tap menuItems:menuItems];
+    b.accessibilityLabel = TPL(@"Download");
+    return b;
+}
+
++ (UIButton *)circleButtonWithCustomView:(UIView *)glyphView
+                                diameter:(CGFloat)d
+                                   onTap:(void (^)(void))tap
+                               menuItems:(NSArray<TPMenuItem *> *)menuItems {
     UIButton *b = [UIButton buttonWithType:UIButtonTypeCustom];
     b.frame = CGRectMake(0, 0, d, d);
     b.layer.cornerRadius = d / 2;
@@ -216,16 +233,7 @@ static UIColor *TPDynamic(UIColor *light, UIColor *dark) {
     frost.userInteractionEnabled = NO;
     [blur.contentView addSubview:frost];
 
-    UIImageSymbolConfiguration *cfg =
-        [UIImageSymbolConfiguration configurationWithPointSize:d * 0.40 weight:UIImageSymbolWeightSemibold];
-    UIImage *img = [UIImage systemImageNamed:symbol withConfiguration:cfg] ?: [UIImage systemImageNamed:@"arrow.down" withConfiguration:cfg];
-    UIImageView *icon = [[UIImageView alloc] initWithFrame:b.bounds];
-    icon.contentMode = UIViewContentModeCenter;
-    icon.userInteractionEnabled = NO;
-    icon.image = [img imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-    icon.tintColor = UIColor.whiteColor;
-
-    // Everything visible (frost, icon, ring, shadow) lives in one content view, so it can be moved
+    // Everything visible (frost, glyph, ring, shadow) lives in one content view, so it can be moved
     // in and out of a capture-protected layer whenever "Hide Buttons in Screenshots" changes.
     UIView *content = [[UIView alloc] initWithFrame:b.bounds];
     content.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
@@ -238,11 +246,14 @@ static UIColor *TPDynamic(UIColor *light, UIColor *dark) {
     content.layer.shadowRadius = 8;
     content.layer.shadowOffset = CGSizeMake(0, 2);
     [content addSubview:blur];
-    [content addSubview:icon];
+    if (glyphView) {
+        glyphView.frame = b.bounds;
+        glyphView.userInteractionEnabled = NO;
+        [content addSubview:glyphView];
+    }
     objc_setAssociatedObject(b, kTPButtonContentKey, content, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     TPApplyCaptureProtection(b);
     TPTrackButton(b);
-    b.accessibilityLabel = TPL(@"Download");
 
     __weak UIButton *wb = b;
     [b addAction:[UIAction actionWithHandler:^(UIAction *a) {

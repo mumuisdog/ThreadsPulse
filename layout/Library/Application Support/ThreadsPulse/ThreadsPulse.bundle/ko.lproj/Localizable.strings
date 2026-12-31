@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "설정에서 일부 스위치를 빠르게 켜고 끄면 Threads가 종료되던 문제";
 "The settings page kept the old language after importing a backup in another one" = "다른 언어의 백업을 가져와도 설정 화면이 이전 언어로 남아 있던 문제";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Safari 확장 프로그램이 로그인 및 인증 페이지를 가로채던 문제(확장 프로그램이 포함된 IPA만 해당)";
+
+/* 고화질 이미지 뷰어 */
+
+"HD Image Viewer" = "고화질 이미지 뷰어";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "전체 화면 사진 보기에 HD 버튼을 추가해 사진 앱에 저장하지 않고 웹 최고 해상도로 바로 볼 수 있습니다.";
+"HD Load Mode" = "고화질 불러오기 모드";
+"Manual" = "수동";
+"Auto" = "자동";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "수동은 HD 버튼을 탭할 때 고화질을 불러옵니다. 자동은 사진을 열 때 백그라운드에서 불러와 기본 제스처를 유지한 채 부드럽게 전환합니다.";
+"Auto-Load on Wi-Fi Only" = "Wi-Fi에서만 자동 불러오기";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "Wi-Fi에 연결된 경우에만 고화질 이미지를 자동으로 불러옵니다. 셀룰러 환경에서도 HD 버튼을 탭해 수동으로 불러올 수 있습니다.";
+"HD Image Cache" = "고화질 이미지 캐시";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "불러온 고화질 이미지를 기기에 캐시해 같은 사진을 다시 볼 때 재다운로드 없이 즉시 표시합니다.";
+"HD Cache Limit" = "캐시 용량 제한";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "고화질 이미지 캐시 지우기";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "캐시된 고화질 미리보기 이미지를 즉시 삭제합니다. 사진 앱에 저장된 파일은 건드리지 않습니다.";
+"Clear %@ of HD Image Cache?" = "고화질 이미지 캐시 %@을(를) 지울까요?";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "캐시된 고화질 미리보기 이미지가 삭제됩니다. 사진 앱에 저장된 파일은 삭제되지 않습니다.";
+"HD image cache cleared" = "고화질 이미지 캐시를 지웠습니다";
+"HD preview images cached by ThreadsPulse" = "ThreadsPulse가 캐시한 고화질 미리보기 이미지";
+"View HD Image" = "고화질 이미지 보기";
+"Open HD Viewer" = "고화질 뷰어 열기";
+"Reload HD Image" = "고화질 이미지 다시 불러오기";
+"Image Info" = "이미지 정보";
+"Loading HD…" = "고화질 불러오는 중…";
+"HD" = "HD";
+"Original" = "원본";
+"Native" = "기본";
+"HD unavailable" = "고화질 이미지를 불러올 수 없음";
+"Failed to load HD image" = "고화질 이미지를 불러오지 못했습니다";
+"HD not loaded yet" = "고화질 이미지가 아직 로드되지 않았습니다";

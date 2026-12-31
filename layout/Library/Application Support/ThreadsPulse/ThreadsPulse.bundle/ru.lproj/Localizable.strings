@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "Threads мог вылетать при быстром переключении некоторых параметров в настройках";
 "The settings page kept the old language after importing a backup in another one" = "После импорта резервной копии на другом языке страница настроек оставалась на прежнем языке";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Расширение Safari могло мешать страницам входа и авторизации (только в IPA с этим расширением)";
+
+/* Просмотр фото в HD */
+
+"HD Image Viewer" = "Просмотр фото в HD";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "Добавляет кнопку HD в полноэкранном просмотре, чтобы открывать фото в максимальном качестве с веб-версии без сохранения в «Фото».";
+"HD Load Mode" = "Режим загрузки HD";
+"Manual" = "Вручную";
+"Auto" = "Авто";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "Вручную HD загружается по нажатию кнопки HD. В авторежиме фото загружается в фоне при открытии и плавно обновляется с сохранением стандартных жестов.";
+"Auto-Load on Wi-Fi Only" = "Автозагрузка только по Wi-Fi";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "Автоматическая загрузка HD работает только по Wi-Fi; нажатие кнопки HD по-прежнему доступно в сотовой сети.";
+"HD Image Cache" = "Кэш HD-изображений";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "Кэширует загруженные HD-фото локально, чтобы при повторном открытии они показывались мгновенно без повторной загрузки.";
+"HD Cache Limit" = "Лимит кэша HD";
+"50 MB" = "50 МБ";
+"100 MB" = "100 МБ";
+"250 MB" = "250 МБ";
+"500 MB" = "500 МБ";
+"Clear HD Image Cache" = "Очистить кэш HD-фото";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "Немедленно удаляет кэшированные HD-превью. Файлы в приложении «Фото» не затрагиваются.";
+"Clear %@ of HD Image Cache?" = "Очистить %@ кэша HD-фото?";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "Кэшированные HD-превью будут удалены. Файлы в «Фото» останутся нетронутыми.";
+"HD image cache cleared" = "Кэш HD-фото очищен";
+"HD preview images cached by ThreadsPulse" = "HD-превью, кэшированные ThreadsPulse";
+"View HD Image" = "Открыть в HD";
+"Open HD Viewer" = "Открыть HD-просмотрщик";
+"Reload HD Image" = "Перезагрузить HD-фото";
+"Image Info" = "Сведения о фото";
+"Loading HD…" = "Загрузка HD…";
+"HD" = "HD";
+"Original" = "Оригинал";
+"Native" = "Стандартное";
+"HD unavailable" = "HD недоступно";
+"Failed to load HD image" = "Не удалось загрузить HD-фото";
+"HD not loaded yet" = "HD ещё не загружено";

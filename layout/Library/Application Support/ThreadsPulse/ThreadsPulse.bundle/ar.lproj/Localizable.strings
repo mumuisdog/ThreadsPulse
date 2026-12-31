@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "كان Threads يتعطل أحيانًا عند تبديل بعض المفاتيح بسرعة في الإعدادات";
 "The settings page kept the old language after importing a backup in another one" = "كانت صفحة الإعدادات تبقى باللغة القديمة بعد استيراد نسخة احتياطية بلغة أخرى";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "كان ملحق Safari يعترض أحيانًا صفحات تسجيل الدخول والتفويض (فقط في ملفات IPA التي تتضمنه)";
+
+/* عرض الصور بدقة عالية */
+
+"HD Image Viewer" = "عرض الصور بدقة عالية";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "يضيف زر HD في عرض الصور بملء الشاشة لتصفح أعلى دقة من الويب دون الحفظ في الصور.";
+"HD Load Mode" = "وضع تحميل HD";
+"Manual" = "يدوي";
+"Auto" = "تلقائي";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "الوضع اليدوي يحمّل الدقة العالية عند الضغط على زر HD. الوضع التلقائي يحمّلها في الخلفية عند فتح الصورة ويحدّثها بسلاسة مع الحفاظ على الإيماءات الأصلية.";
+"Auto-Load on Wi-Fi Only" = "التحميل التلقائي عبر Wi-Fi فقط";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "يتم تحميل صور HD تلقائيًا عبر Wi-Fi فقط؛ ويظل الضغط على زر HD يعمل عبر البيانات الخلوية.";
+"HD Image Cache" = "ذاكرة تخزين صور HD المؤقتة";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "يخزّن صور HD المحمّلة محليًا لفتحها فورًا عند إعادة عرضها دون إعادة التنزيل.";
+"HD Cache Limit" = "الحد الأقصى للذاكرة المؤقتة";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "مسح ذاكرة صور HD المؤقتة";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "يحذف صور معاينة HD المخزّنة مؤقتًا فورًا دون المساس بالملفات المحفوظة في الصور.";
+"Clear %@ of HD Image Cache?" = "هل تريد مسح %@ من ذاكرة صور HD المؤقتة؟";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "سيتم حذف صور معاينة HD المخزّنة مؤقتًا، ولن تتأثر الملفات المحفوظة في الصور.";
+"HD image cache cleared" = "تم مسح ذاكرة صور HD المؤقتة";
+"HD preview images cached by ThreadsPulse" = "صور معاينة HD المخزّنة مؤقتًا بواسطة ThreadsPulse";
+"View HD Image" = "عرض الصورة بدقة عالية";
+"Open HD Viewer" = "فتح عارض HD";
+"Reload HD Image" = "إعادة تحميل صورة HD";
+"Image Info" = "معلومات الصورة";
+"Loading HD…" = "جارٍ تحميل HD…";
+"HD" = "HD";
+"Original" = "أصلي";
+"Native" = "أصلي بالتطبيق";
+"HD unavailable" = "تعذّر تحميل HD";
+"Failed to load HD image" = "فشل تحميل صورة HD";
+"HD not loaded yet" = "لم يتم تحميل HD بعد";

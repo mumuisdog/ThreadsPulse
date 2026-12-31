@@ -2,6 +2,7 @@
 #import <objc/runtime.h>
 #import "TPPrefs.h"
 #import "TPDownloader.h"
+#import "TPHDImageViewer.h"
 #import "TPCapsule.h"
 #import "TPLocalization.h"
 #import "TPHUD.h"
@@ -40,6 +41,8 @@ static UIColor *TPKofiColor(void) {
     return [UIColor colorWithRed:1.00 green:0.37 blue:0.36 alpha:1];
 }
 static NSString *sTPCacheSize;   // last measured cache size, shown on the Clear Cache row
+static NSString *sTPHDCacheSize; // last measured HD image cache size
+static CFAbsoluteTime sTPHDCacheMeasuredAt;
 static UIColor *TPAccent(void) { return [TPUI accent]; }
 static UIColor *TPAccentIcon(void) { return [TPUI accentIcon]; }
 
@@ -1313,6 +1316,7 @@ enum { kTPFSDefault, kTPFSSize, kTPFSImported, kTPFSSystem, kTPFSCount };
 @implementation TPSettingsViewController {
     NSString *_downloadPercent;
     BOOL _watchingDownloads;
+    BOOL _watchingHDCache;
     NSArray<NSDictionary *> *_sections;
     CGFloat _headerWidth;
     UIButton *_doneButton;
@@ -1489,7 +1493,7 @@ static UIImage *TPSquareIcon(NSString *symbol, UIColor *bg) {
                   @"icon": @"square.dashed" },
            ]},
         @{ @"header": @"Media Download",
-           @"groups": @[@"Download Options", @"Saved Files", @"Video Downloads", @"Photo Downloads"],
+           @"groups": @[@"Download Options", @"Saved Files", @"Video Downloads", @"Photo Downloads", @"HD Image Viewer"],
            @"rows": @[
                @{ @"type": @"switch", @"group": @"Download Options", @"key": TPKeyShowDownloadBtn, @"title": @"Download Button",
                   @"detail": @"Shows a download button on posts. Tap to download all photos and videos; long-press to download only photos or only videos.",
@@ -1538,6 +1542,25 @@ static UIImage *TPSquareIcon(NSString *symbol, UIColor *bg) {
                @{ @"type": @"switch", @"group": @"Photo Downloads", @"key": TPKeyOriginalAvatar, @"title": @"Download Original Profile Pictures",
                   @"detail": @"To save, long-press a profile picture on a profile, or view it full screen and tap ↓ in the bottom-right corner.",
                   @"icon": @"person.crop.circle" },
+               @{ @"type": @"switch", @"group": @"HD Image Viewer", @"key": TPKeyHDViewer, @"title": @"HD Image Viewer",
+                  @"detail": @"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos.",
+                  @"icon": @"sparkles.rectangle.stack" },
+               @{ @"type": @"segment", @"group": @"HD Image Viewer", @"key": TPKeyHDLoadMode, @"title": @"HD Load Mode",
+                  @"icon": @"arrow.down.circle",
+                  @"segments": @[@"Manual", @"Auto"], @"showIf": @[TPKeyHDViewer, @1],
+                  @"note": @"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." },
+               @{ @"type": @"switch", @"group": @"HD Image Viewer", @"key": TPKeyHDWifiOnly, @"title": @"Auto-Load on Wi-Fi Only",
+                  @"detail": @"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular.",
+                  @"icon": @"wifi", @"showIf": @[@[TPKeyHDViewer, @1], @[TPKeyHDLoadMode, @1]] },
+               @{ @"type": @"switch", @"group": @"HD Image Viewer", @"key": TPKeyHDCacheEnabled, @"title": @"HD Image Cache",
+                  @"detail": @"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading.",
+                  @"icon": @"internaldrive", @"showIf": @[TPKeyHDViewer, @1] },
+               @{ @"type": @"segment", @"group": @"HD Image Viewer", @"key": TPKeyHDCacheLimit, @"title": @"HD Cache Limit",
+                  @"icon": @"externaldrive.badge.timemachine",
+                  @"segments": @[@"50 MB", @"100 MB", @"250 MB", @"500 MB"], @"showIf": @[@[TPKeyHDViewer, @1], @[TPKeyHDCacheEnabled, @1]] },
+               @{ @"type": @"action", @"group": @"HD Image Viewer", @"action": @"clearHDCache", @"title": @"Clear HD Image Cache",
+                  @"detail": @"Deletes cached HD preview images immediately. Files saved in Photos are never touched.",
+                  @"icon": @"trash", @"showIf": @[TPKeyHDViewer, @1] },
            ]},
         @{ @"header": @"Player",
            @"footer": @"Videos play at the selected speed, and return to it after you release a long-press 2x.",
@@ -1827,6 +1850,10 @@ static UIImage *TPSquareIcon(NSString *symbol, UIColor *bg) {
             [nc addObserver:self selector:@selector(downloadsChanged:) name:name object:nil];
     }
     if (self.isRoot) [self downloadsChanged:[NSNotification notificationWithName:@"refresh" object:nil]];
+    if (!_watchingHDCache) {
+        _watchingHDCache = YES;
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(hdCacheChanged:) name:TPHDCacheDidChangeNotification object:nil];
+    }
 }
 
 - (void)viewDidLayoutSubviews {
@@ -2570,6 +2597,36 @@ static UIView *TPChevronAccessory(NSString *value) {
     TPApplyIcon(c, row[@"icon"], nil);
     TPApplyCardBackground(cell);
     if ([row[@"action"] isEqualToString:@"clearCache"]) cell.accessoryView = TPSizePillAccessory(sTPCacheSize ?: @"…");
+    if ([row[@"action"] isEqualToString:@"clearHDCache"]) {
+        static BOOL sTPHDMeasuring;
+        BOOL stale = !sTPHDCacheSize || (CFAbsoluteTimeGetCurrent() - sTPHDCacheMeasuredAt > 2.0);
+        if (stale && !sTPHDMeasuring) {
+            sTPHDMeasuring = YES;
+            __weak typeof(self) weak = self;
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                NSString *sz = [NSByteCountFormatter stringFromByteCount:(long long)[TPHDImageManager diskCacheSize]
+                                                              countStyle:NSByteCountFormatterCountStyleFile];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    sTPHDMeasuring = NO;
+                    sTPHDCacheSize = sz;
+                    sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+                    [weak.tableView reloadData];
+                });
+            });
+        }
+        UILabel *l = [UILabel new];
+        l.font = [UIFont monospacedDigitSystemFontOfSize:14 weight:UIFontWeightSemibold];
+        l.textColor = TPAccentIcon();
+        l.text = sTPHDCacheSize ?: @"…";
+        [l sizeToFit];
+        UIView *pill = [[UIView alloc] initWithFrame:CGRectMake(0, 0, l.bounds.size.width + 20, 28)];
+        pill.backgroundColor = [TPAccent() colorWithAlphaComponent:0.16];
+        pill.layer.cornerRadius = 14;
+        pill.layer.cornerCurve = kCACornerCurveContinuous;
+        l.center = CGPointMake(pill.bounds.size.width / 2, 14);
+        [pill addSubview:l];
+        cell.accessoryView = pill;
+    }
     // Rows that open a page of their own get a chevron (and the muted rules their count), so
     // they read as something to tap into rather than plain text.
     NSString *act = row[@"action"];
@@ -2658,6 +2715,7 @@ static const void *kTPSwitchKey = &kTPSwitchKey;
         else if ([row[@"action"] isEqualToString:@"resetSeenChats"]) [self confirmResetSeenChats];
         else if ([row[@"action"] isEqualToString:@"analyticsLog"]) [self showAnalyticsLog];
         else if ([row[@"action"] isEqualToString:@"clearCache"]) [self confirmClearCache];
+        else if ([row[@"action"] isEqualToString:@"clearHDCache"]) [self confirmClearHDCache];
         else if ([row[@"action"] isEqualToString:@"welcome"]) [TPWelcomeViewController present];
         else if ([row[@"action"] isEqualToString:@"whatsNew"]) [TPWelcomeViewController presentWhatsNew];
         else if ([row[@"action"] isEqualToString:@"authorStatus"]) [self showAuthorStatus];
@@ -2850,7 +2908,7 @@ static unsigned long long TPItemSize(NSString *p) {
 static NSString *TPCacheKindForName(NSString *name) {
     NSString *n = name.lowercaseString;
     NSString *bid = NSBundle.mainBundle.bundleIdentifier.lowercaseString;
-    if ([n hasPrefix:@"com.apple."] || [n containsString:@"outgoing"]) return @"keep";
+    if ([n hasPrefix:@"com.apple."] || [n containsString:@"outgoing"] || [n isEqualToString:@"threadspulsehdimages"]) return @"keep";
     if ([n rangeOfString:@"[0-9]{8,}" options:NSRegularExpressionSearch].location != NSNotFound) return @"keep";
     if ((bid.length && [n isEqualToString:bid]) || [n containsString:@"networking"] || [n containsString:@"igcache-"]) return @"url";
     if ([n containsString:@"image"]) return @"image";
@@ -2884,6 +2942,10 @@ static NSArray<NSString *> *TPLiveCachePaths(NSString *kind) {
     if ([kind isEqualToString:@"tpdl"]) {
         [out addObjectsFromArray:[TPDownloadStore stagingLeftoversBefore:cutoff]];
     }
+    if ([kind isEqualToString:@"tphd"]) {
+        NSString *hdDir = [TPHDImageManager cacheDirectory];
+        if ([fm fileExistsAtPath:hdDir]) [out addObject:hdDir];
+    }
     return out;
 }
 
@@ -2904,7 +2966,7 @@ static unsigned long long TPRemovePaths(NSArray<NSString *> *paths) {
     return freed;
 }
 
-static NSArray<NSString *> *TPLiveKinds(void)    { return @[@"tmp", @"tpdl"]; }
+static NSArray<NSString *> *TPLiveKinds(void)    { return @[@"tmp", @"tpdl", @"tphd"]; }
 static NSArray<NSString *> *TPRestartKinds(void) { return @[@"image", @"video", @"url", @"other"]; }
 
 // Size of each kind of cache. Folders that are never cleared aren't counted, so the Clear Cache
@@ -2951,16 +3013,75 @@ static unsigned long long TPCacheTotal(NSDictionary<NSString *, NSNumber *> *siz
 
 // Measured when a page with the Clear Cache row opens, so the row shows the size before it's tapped.
 - (void)refreshCacheSize {
-    BOOL hasRow = NO;
-    for (NSDictionary *sec in _sections) for (NSDictionary *r in sec[@"rows"]) if ([r[@"action"] isEqualToString:@"clearCache"]) hasRow = YES;
-    if (!hasRow) return;
+    BOOL hasCache = NO, hasHDCache = NO;
+    for (NSDictionary *sec in _sections) {
+        for (NSDictionary *r in sec[@"rows"]) {
+            if ([r[@"action"] isEqualToString:@"clearCache"]) hasCache = YES;
+            if ([r[@"action"] isEqualToString:@"clearHDCache"]) hasHDCache = YES;
+        }
+    }
+    if (!hasCache && !hasHDCache) return;
     __weak typeof(self) weak = self;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        unsigned long long total = TPCacheTotal(TPCacheSizesByKind());
-        NSString *size = [NSByteCountFormatter stringFromByteCount:(long long)total countStyle:NSByteCountFormatterCountStyleFile];
+        NSString *size = hasCache ? [NSByteCountFormatter stringFromByteCount:(long long)TPCacheTotal(TPCacheSizesByKind())
+                                                                   countStyle:NSByteCountFormatterCountStyleFile] : nil;
+        NSString *hdSize = hasHDCache ? [NSByteCountFormatter stringFromByteCount:(long long)[TPHDImageManager diskCacheSize]
+                                                                       countStyle:NSByteCountFormatterCountStyleFile] : nil;
         dispatch_async(dispatch_get_main_queue(), ^{
-            sTPCacheSize = size;
+            if (size) sTPCacheSize = size;
+            if (hdSize) {
+                sTPHDCacheSize = hdSize;
+                sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+            }
             [weak.tableView reloadData];
+        });
+    });
+}
+
+- (void)hdCacheChanged:(NSNotification *)n {
+    sTPHDCacheMeasuredAt = 0;
+    if (!self.isRoot) {
+        [self refreshCacheSize];
+    } else if (self.isSearching) {
+        [self.tableView reloadData];
+    }
+}
+
+- (void)confirmClearHDCache {
+    __weak typeof(self) weak = self;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        unsigned long long bytes = [TPHDImageManager diskCacheSize];
+        NSString *sizeText = [NSByteCountFormatter stringFromByteCount:(long long)bytes countStyle:NSByteCountFormatterCountStyleFile];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) s = weak;
+            if (!s) return;
+            sTPHDCacheSize = sizeText;
+            sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+            if (bytes == 0) {
+                [TPHDImageManager clearCacheWithCompletion:^(unsigned long long freed) {
+                    sTPHDCacheSize = [NSByteCountFormatter stringFromByteCount:0 countStyle:NSByteCountFormatterCountStyleFile];
+                    sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+                    [weak.tableView reloadData];
+                    [TPHUD toast:TPL(@"HD image cache cleared")];
+                }];
+                return;
+            }
+            NSString *title = [NSString stringWithFormat:TPL(@"Clear %@ of HD Image Cache?"), sizeText];
+            UIAlertController *a = [UIAlertController alertControllerWithTitle:title
+                                                                       message:TPL(@"Cached HD preview images will be deleted. Files saved in Photos are never touched.")
+                                                                preferredStyle:UIAlertControllerStyleAlert];
+            [a addAction:[UIAlertAction actionWithTitle:TPL(@"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+            [a addAction:[UIAlertAction actionWithTitle:TPL(@"Clear") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *x) {
+                [TPHDImageManager clearCacheWithCompletion:^(unsigned long long freed) {
+                    sTPHDCacheSize = [NSByteCountFormatter stringFromByteCount:0 countStyle:NSByteCountFormatterCountStyleFile];
+                    sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+                    [weak.tableView reloadData];
+                    [TPUI hapticSuccess];
+                    NSString *freedText = [NSByteCountFormatter stringFromByteCount:(long long)freed countStyle:NSByteCountFormatterCountStyleFile];
+                    [TPHUD toast:[NSString stringWithFormat:TPL(@"Cleared %@ of cache"), freedText]];
+                }];
+            }]];
+            [s presentViewController:a animated:YES completion:nil];
         });
     });
 }
@@ -2986,6 +3107,7 @@ static unsigned long long TPCacheTotal(NSDictionary<NSString *, NSNumber *> *siz
 
 static NSString *TPCacheKindTitle(NSString *k) {
     NSDictionary *t = @{ @"tmp": @"Temporary Files", @"url": @"Network Cache", @"tpdl": @"ThreadsPulse Download Leftovers",
+                         @"tphd": @"HD Image Cache",
                          @"image": @"Image Cache", @"video": @"Video Cache", @"other": @"Other Threads Cache" };
     return TPL(t[k]);
 }
@@ -2993,6 +3115,7 @@ static NSString *TPCacheKindDetail(NSString *k) {
     NSDictionary *t = @{ @"tmp": @"Files Threads leaves behind while opening and sharing",
                          @"url": @"Server responses Threads has saved",
                          @"tpdl": @"Left over from downloads and conversions. Files kept in the download manager aren't touched",
+                         @"tphd": @"HD preview images cached by ThreadsPulse",
                          @"image": @"Profile pictures and photos you've viewed",
                          @"video": @"Videos and audio you've played",
                          @"other": @"Feed data and other files Threads keeps" };
@@ -3162,14 +3285,28 @@ static NSString *TPBytes(unsigned long long n) {
     NSMutableArray *kinds = [NSMutableArray array];
     // Checked again here: a download may have started since the page opened.
     BOOL downloading = [TPDownloader activeRecordIDs].count > 0;
-    if (!downloading) for (NSString *k in TPLiveKinds()) if ([_selected containsObject:k]) [kinds addObject:k];
+    for (NSString *k in TPLiveKinds()) {
+        if (![_selected containsObject:k]) continue;
+        if (downloading && ([k isEqualToString:@"tmp"] || [k isEqualToString:@"tpdl"])) continue;
+        [kinds addObject:k];
+    }
     __weak typeof(self) weak = self;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         unsigned long long freed = 0;
-        for (NSString *k in kinds) freed += TPRemovePaths(TPLiveCachePaths(k));
+        for (NSString *k in kinds) {
+            if ([k isEqualToString:@"tphd"]) {
+                freed += [TPHDImageManager clearCacheSync];
+            } else {
+                freed += TPRemovePaths(TPLiveCachePaths(k));
+            }
+        }
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) s = weak;
             if (s) s->_working = NO;
+            if ([kinds containsObject:@"tphd"]) {
+                sTPHDCacheSize = TPBytes(0);
+                sTPHDCacheMeasuredAt = CFAbsoluteTimeGetCurrent();
+            }
             if (done) { done(freed); return; }
             [TPHUD toast:[NSString stringWithFormat:TPL(@"Cleared %@ of cache"), TPBytes(freed)]];
             [s measure];

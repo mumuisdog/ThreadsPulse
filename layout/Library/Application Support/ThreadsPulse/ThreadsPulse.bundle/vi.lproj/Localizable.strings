@@ -718,3 +718,38 @@
 "Quickly toggling some switches in the settings could crash Threads" = "Lỗi Threads bị thoát khi bật tắt nhanh một số công tắc trong cài đặt";
 "The settings page kept the old language after importing a backup in another one" = "Lỗi trang cài đặt vẫn dùng ngôn ngữ cũ sau khi nhập bản sao lưu có ngôn ngữ khác";
 "The Safari extension could interrupt sign-in and authorization pages (only in IPAs that include it)" = "Lỗi phần mở rộng Safari chặn trang đăng nhập và cấp quyền (chỉ với IPA có kèm phần mở rộng)";
+
+/* Xem ảnh độ phân giải cao */
+
+"HD Image Viewer" = "Xem ảnh độ phân giải cao";
+"Adds an HD button in full-screen photo view to browse the highest web resolution without saving to Photos." = "Thêm nút HD khi xem ảnh toàn màn hình để xem độ phân giải cao nhất từ bản web mà không cần lưu vào Ảnh.";
+"HD Load Mode" = "Chế độ tải ảnh HD";
+"Manual" = "Thủ công";
+"Auto" = "Tự động";
+"Manual loads HD when you tap the HD button. Auto loads HD in the background when opening photos and smoothly upgrades them while keeping native gestures." = "Thủ công tải ảnh HD khi bạn nhấn nút HD. Tự động tải nền khi mở ảnh và chuyển mượt sang bản nét mà vẫn giữ nguyên cử chỉ gốc.";
+"Auto-Load on Wi-Fi Only" = "Chỉ tự động tải qua Wi-Fi";
+"Only load HD images automatically on Wi-Fi; tapping the HD button still works on cellular." = "Chỉ tự động tải ảnh HD khi dùng Wi-Fi; nhấn nút HD vẫn hoạt động trên dữ liệu di động.";
+"HD Image Cache" = "Bộ nhớ đệm ảnh HD";
+"Cache loaded HD images locally so revisiting photos opens instantly without re-downloading." = "Lưu đệm ảnh HD đã tải trên máy để mở lại ngay lập tức mà không cần tải lại.";
+"HD Cache Limit" = "Giới hạn dung lượng đệm";
+"50 MB" = "50 MB";
+"100 MB" = "100 MB";
+"250 MB" = "250 MB";
+"500 MB" = "500 MB";
+"Clear HD Image Cache" = "Xóa bộ nhớ đệm ảnh HD";
+"Deletes cached HD preview images immediately. Files saved in Photos are never touched." = "Xóa ngay các ảnh xem trước HD đã lưu đệm. Không ảnh hưởng đến tệp đã lưu trong Ảnh.";
+"Clear %@ of HD Image Cache?" = "Xóa %@ bộ nhớ đệm ảnh HD?";
+"Cached HD preview images will be deleted. Files saved in Photos are never touched." = "Các ảnh xem trước HD trong bộ nhớ đệm sẽ bị xóa. Tệp đã lưu trong Ảnh không bị ảnh hưởng.";
+"HD image cache cleared" = "Đã xóa bộ nhớ đệm ảnh HD";
+"HD preview images cached by ThreadsPulse" = "Ảnh xem trước HD do ThreadsPulse lưu đệm";
+"View HD Image" = "Xem ảnh HD";
+"Open HD Viewer" = "Mở trình xem ảnh HD";
+"Reload HD Image" = "Tải lại ảnh HD";
+"Image Info" = "Thông tin ảnh";
+"Loading HD…" = "Đang tải ảnh HD…";
+"HD" = "HD";
+"Original" = "Ảnh gốc";
+"Native" = "Gốc ứng dụng";
+"HD unavailable" = "Không thể tải ảnh HD";
+"Failed to load HD image" = "Tải ảnh HD thất bại";
+"HD not loaded yet" = "Chưa tải ảnh HD";

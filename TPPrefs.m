@@ -9,6 +9,11 @@ NSString *const TPKeyShowDownloadBtn = @"tp_show_download_btn";
 NSString *const TPKeyDebugToast      = @"tp_debug_toast";
 NSString *const TPKeyOriginalAvatar  = @"tp_original_avatar";
 NSString *const TPKeyOriginalImage   = @"tp_original_image";
+NSString *const TPKeyHDViewer        = @"tp_hd_viewer";
+NSString *const TPKeyHDLoadMode      = @"tp_hd_load_mode";
+NSString *const TPKeyHDWifiOnly      = @"tp_hd_wifi_only";
+NSString *const TPKeyHDCacheEnabled  = @"tp_hd_cache_enabled";
+NSString *const TPKeyHDCacheLimit    = @"tp_hd_cache_limit";
 NSString *const TPKeyVideoQuality    = @"tp_video_quality";
 NSString *const TPKeyVideoFormat     = @"tp_video_format";
 NSString *const TPKeySaveToAlbum     = @"tp_save_to_album";
@@ -89,15 +94,17 @@ static NSString *const kSuite = @"com.example.threadspulse";
 
 static NSArray<NSString *> *TPBoolKeys(void) {
     return @[TPKeyBlockAds, TPKeyStripTracking, TPKeyShowDownloadBtn, TPKeyDebugToast,
-             TPKeyOriginalImage, TPKeySaveToAlbum, TPKeyKeepDownloadCopies, TPKeyThreadDownloadBtn, TPKeyDownloadPostOnly, TPKeyHideInCaptures, TPKeyAuthorInfo, TPKeyAuthorLocation, TPKeyAuthorJoined, TPKeyAuthorNewBadge, TPKeyAuthorOwnLine, TPKeyAuthorOutline, TPKeyAuthorJoinNumber, TPKeyAuthorDefaultName, TPKeyOriginalAvatar, TPKeyClipboardLinks, TPKeyConfirmLike, TPKeyKeepFeed, TPKeyHideFollowSuggest, TPKeyHideIGConnections, TPKeyPinTabBar, TPKeyGlass, TPKeySkipLaunchAnimation, TPKeyShowVideoTime, TPKeyCopyProfile, TPKeySideloadFix, TPKeyBlockScreenshotDetect, TPKeyBlockAnalytics, TPKeyExternalBrowser, TPKeyHideIGButton, TPKeyHomeLongPress, TPKeyNoSeen, TPKeyKeepUnsent, TPKeyNoTyping, TPKeySeenOnReply, TPKeyHidePostFeedback, TPKeyHideSearchSuggest, TPKeyHideProfileSearch, TPKeyHideFeedSuggest, TPKeyNoAutoplay, TPKeyNoMusicAutoplay,
+             TPKeyOriginalImage, TPKeyHDViewer, TPKeyHDWifiOnly, TPKeyHDCacheEnabled, TPKeySaveToAlbum, TPKeyKeepDownloadCopies, TPKeyThreadDownloadBtn, TPKeyDownloadPostOnly, TPKeyHideInCaptures, TPKeyAuthorInfo, TPKeyAuthorLocation, TPKeyAuthorJoined, TPKeyAuthorNewBadge, TPKeyAuthorOwnLine, TPKeyAuthorOutline, TPKeyAuthorJoinNumber, TPKeyAuthorDefaultName, TPKeyOriginalAvatar, TPKeyClipboardLinks, TPKeyConfirmLike, TPKeyKeepFeed, TPKeyHideFollowSuggest, TPKeyHideIGConnections, TPKeyPinTabBar, TPKeyGlass, TPKeySkipLaunchAnimation, TPKeyShowVideoTime, TPKeyCopyProfile, TPKeySideloadFix, TPKeyBlockScreenshotDetect, TPKeyBlockAnalytics, TPKeyExternalBrowser, TPKeyHideIGButton, TPKeyHomeLongPress, TPKeyNoSeen, TPKeyKeepUnsent, TPKeyNoTyping, TPKeySeenOnReply, TPKeyHidePostFeedback, TPKeyHideSearchSuggest, TPKeyHideProfileSearch, TPKeyHideFeedSuggest, TPKeyNoAutoplay, TPKeyNoMusicAutoplay,
              TPKeyNoPullRefresh, TPKeyTabNoScrollTop, TPKeyTabNoRefresh, TPKeyAutoUpdateCheck, TPKeyMuteRefreshSound, TPKeyHideNewAccounts, TPKeyAlbumByAuthor, TPKeyBackupMutedRules, TPKeyBackupAuthors, TPKeyDuplicateWarn, TPKeyNameFromPost, TPKeyPostDate, TPKeyTimeSeconds, TPKeyTimeWeekdayFull];
 }
 static NSArray<NSString *> *TPIntKeys(void) {
-    return @[TPKeyVideoQuality, TPKeyVideoFormat, TPKeyPlaySpeed, TPKeyClipboardMode, TPKeyBannerPosition, TPKeyKeepFeedLimit, TPKeyDownloadHistoryLimit, TPKeyTheme, TPKeyLanguage, TPKeyNameSeparator, TPKeyNameDateStyle, TPKeyTimeSeparator, TPKeyTimeYear, TPKeyVideoTimeStyle, TPKeyFontScale];
+    return @[TPKeyVideoQuality, TPKeyVideoFormat, TPKeyHDLoadMode, TPKeyHDCacheLimit, TPKeyPlaySpeed, TPKeyClipboardMode, TPKeyBannerPosition, TPKeyKeepFeedLimit, TPKeyDownloadHistoryLimit, TPKeyTheme, TPKeyLanguage, TPKeyNameSeparator, TPKeyNameDateStyle, TPKeyTimeSeparator, TPKeyTimeYear, TPKeyVideoTimeStyle, TPKeyFontScale];
 }
 static NSInteger TPIntMax(NSString *key) {
     if ([key isEqualToString:TPKeyVideoQuality]) return 2;
     if ([key isEqualToString:TPKeyVideoFormat])  return 1;
+    if ([key isEqualToString:TPKeyHDLoadMode])   return 1;
+    if ([key isEqualToString:TPKeyHDCacheLimit]) return 3;
     if ([key isEqualToString:TPKeyPlaySpeed])   return 3;
     if ([key isEqualToString:TPKeyLanguage])    return 8;
     if ([key isEqualToString:TPKeyClipboardMode])  return 1;
@@ -123,7 +130,7 @@ static NSInteger TPIntMax(NSString *key) {
         d = [[NSUserDefaults alloc] initWithSuiteName:kSuite];
         [d registerDefaults:@{
             TPKeyBlockAds: @YES,        TPKeyStripTracking: @YES,   TPKeyShowDownloadBtn: @YES,
-            TPKeyDebugToast: @NO,       TPKeyOriginalImage: @YES,  TPKeyVideoQuality: @0,  TPKeyVideoFormat: @0,  TPKeySaveToAlbum: @NO,  TPKeyKeepDownloadCopies: @NO,  TPKeyThreadDownloadBtn: @YES,  TPKeyDownloadPostOnly: @NO,  TPKeyHideInCaptures: @YES,
+            TPKeyDebugToast: @NO,       TPKeyOriginalImage: @YES,  TPKeyHDViewer: @YES,  TPKeyHDLoadMode: @0,  TPKeyHDWifiOnly: @YES,  TPKeyHDCacheEnabled: @YES,  TPKeyHDCacheLimit: @1,  TPKeyVideoQuality: @0,  TPKeyVideoFormat: @0,  TPKeySaveToAlbum: @NO,  TPKeyKeepDownloadCopies: @NO,  TPKeyThreadDownloadBtn: @YES,  TPKeyDownloadPostOnly: @NO,  TPKeyHideInCaptures: @YES,
             TPKeyAuthorInfo: @NO, TPKeyAuthorLocation: @YES, TPKeyAuthorJoined: @YES, TPKeyAuthorNewBadge: @YES, TPKeyAuthorOwnLine: @YES, TPKeyAuthorOutline: @YES, TPKeyAuthorJoinNumber: @YES, TPKeyAuthorDefaultName: @YES,
             TPKeyPlaySpeed: @0,
             TPKeyConfirmLike: @NO,      TPKeyOriginalAvatar: @YES,  TPKeyClipboardLinks: @NO,  TPKeyClipboardMode: @0,  TPKeyBannerPosition: @0,

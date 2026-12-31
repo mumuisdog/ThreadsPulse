@@ -6,6 +6,11 @@ extern NSString *const TPKeyShowDownloadBtn;
 extern NSString *const TPKeyDebugToast;
 extern NSString *const TPKeyOriginalAvatar;
 extern NSString *const TPKeyOriginalImage;
+extern NSString *const TPKeyHDViewer;
+extern NSString *const TPKeyHDLoadMode;     // 0 manual, 1 auto
+extern NSString *const TPKeyHDWifiOnly;
+extern NSString *const TPKeyHDCacheEnabled;
+extern NSString *const TPKeyHDCacheLimit;   // 0 50 MB, 1 100 MB, 2 250 MB, 3 500 MB
 extern NSString *const TPKeyVideoQuality;   // 0 highest, 1 720p, 2 ask
 extern NSString *const TPKeyVideoFormat;    // 0 keep HDR, 1 compatible (H.264 SDR)
 extern NSString *const TPKeySaveToAlbum;
